@@ -5,6 +5,15 @@ export const shortDate=(date,zone=deviceZone())=>new Intl.DateTimeFormat(undefin
 export const zoneLabel=(date=new Date(),zone=deviceZone())=>new Intl.DateTimeFormat(undefined,{timeZone:zone,timeZoneName:'short'}).formatToParts(new Date(date)).find(p=>p.type==='timeZoneName')?.value||zone;
 const stat=value=>value===null||value===undefined?'—':esc(value);
 const shooting=(made,attempted)=>made==null||attempted==null?'—':`${stat(made)}/${stat(attempted)}`;
+export function gameJump(game,stale=false){
+ const started=game.state!=='pre',live=game.state==='in';
+ const score=team=>started?stat(team.score):'—';
+ let status=/half/i.test(game.status||'')?'Half':game.status||'Not started';
+ if(!started&&!/postpon|cancel|delay|suspend/i.test(status))status=game.start?time(game.start):'Time TBD';
+ if(live&&stale)status='Last seen · '+status;
+ const label=`Jump to ${game.away.name} ${started?game.away.score??'score unavailable':''} at ${game.home.name} ${started?game.home.score??'score unavailable':''}, ${status}`;
+ return `<a data-game-link href="#game-${esc(game.id)}" class="game-jump ${live?'jump-live':''}" aria-label="${esc(label)}">${live?'<i class="live-dot" aria-hidden="true"></i>':''}<span class="jump-content"><span class="jump-matchup"><span>${esc(game.away.code)}</span><span class="jump-at">at</span><span>${esc(game.home.code)}</span></span><span class="jump-scores"><strong>${score(game.away)}</strong><span class="jump-at">–</span><strong>${score(game.home)}</strong></span><span class="jump-status">${esc(status)}</span></span></a>`;
+}
 export function playerTable(team,gameId=''){
  const key=`${gameId}-${team.id}`,roster=team.roster||[];
  const starters=roster.filter(p=>p.starter),bench=roster.filter(p=>!p.starter);

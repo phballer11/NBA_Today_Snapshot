@@ -1,5 +1,5 @@
 import {deviceZone,nbaDate,dateInZone,shiftDate,loadSlate,getJSON,sortGames} from './data.mjs';
-import {esc,time,shortDate,zoneLabel,playerTable,quarterTable} from './view.mjs';
+import {esc,time,shortDate,zoneLabel,playerTable,quarterTable,gameJump} from './view.mjs';
 import {highlightSection,sharedHighlights,validHighlights,updateHighlightFreshness} from './highlights.mjs';
 const $=s=>document.querySelector(s);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{/* Private mode/quota: network path remains usable. */}}};
@@ -80,7 +80,7 @@ function render(){
   const scrolls=[...document.querySelectorAll('.table-wrap, .quarter-wrap')].map(el=>[el.getAttribute('aria-label'),el.scrollLeft,el.scrollTop]);
   const navLeft=$('#game-nav').scrollLeft;
   $('#game-count').textContent=`${list.length} ${list.length===1?'game':'games'}`;
-  $('#game-nav').innerHTML=list.map(g=>`<a data-game-link href="#game-${esc(g.id)}" class="game-jump ${g.state==='in'?'jump-live':''}" aria-label="Jump to ${esc(g.away.name)} at ${esc(g.home.name)}">${g.state==='in'?'<i class="live-dot" aria-hidden="true"></i>':''}<span>${esc(g.away.code)} <span class="jump-at">at</span> ${esc(g.home.code)}</span></a>`).join('');
+  $('#game-nav').innerHTML=list.map(g=>gameJump(g,source!=='ESPN'||Date.now()-Date.parse(slate.updatedAt)>180000)).join('');
   const shared=$('#daily-highlights'),sharedHTML=sharedHighlights(highlightDocs.get(selected));
   if(shared.innerHTML!==sharedHTML)shared.innerHTML=sharedHTML;shared.hidden=!sharedHTML;
   if(sharedHTML)$('#game-nav').insertAdjacentHTML('beforeend','<a data-game-link href="#daily-highlights" class="game-jump">Other Highlights</a>');
