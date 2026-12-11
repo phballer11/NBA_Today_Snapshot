@@ -8,11 +8,15 @@ const shooting=(made,attempted)=>made==null||attempted==null?'—':`${stat(made)
 export function gameJump(game,stale=false){
  const started=game.state!=='pre',live=game.state==='in';
  const score=team=>started?stat(team.score):'—';
+ const scheduled=!started&&!/postpon|cancel|delay|suspend/i.test(game.status||'');
  let status=/half/i.test(game.status||'')?'Half':game.status||'Not started';
- if(!started&&!/postpon|cancel|delay|suspend/i.test(status))status=game.start?time(game.start):'Time TBD';
+ if(scheduled)status=game.start?time(game.start):'Time TBD';
  if(live&&stale)status='Last seen · '+status;
  const label=`Jump to ${game.away.name} ${started?game.away.score??'score unavailable':''} at ${game.home.name} ${started?game.home.score??'score unavailable':''}, ${status}`;
- return `<a data-game-link href="#game-${esc(game.id)}" class="game-jump ${live?'jump-live':''}" aria-label="${esc(label)}">${live?'<i class="live-dot" aria-hidden="true"></i>':''}<span class="jump-content"><span class="jump-matchup"><span>${esc(game.away.code)}</span><span class="jump-at">at</span><span>${esc(game.home.code)}</span></span><span class="jump-scores"><strong>${score(game.away)}</strong><span class="jump-at">–</span><strong>${score(game.home)}</strong></span><span class="jump-status">${esc(status)}</span></span></a>`;
+ const matchup=`<span class="jump-matchup"><span>${esc(game.away.code)}</span><span class="jump-at">at</span><span>${esc(game.home.code)}</span></span>`;
+ const scores=`<span class="jump-scores"><strong>${score(game.away)}</strong><span class="jump-at">–</span><strong>${score(game.home)}</strong></span>`;
+ const statusRow=`<span class="jump-status">${esc(status)}</span>`;
+ return `<a data-game-link href="#game-${esc(game.id)}" class="game-jump ${live?'jump-live':''}" aria-label="${esc(label)}">${live?'<i class="live-dot" aria-hidden="true"></i>':''}<span class="jump-content">${scheduled?statusRow:''}${matchup}${scores}${scheduled?'':statusRow}</span></a>`;
 }
 export function playerTable(team,gameId=''){
  const key=`${gameId}-${team.id}`,roster=team.roster||[];
