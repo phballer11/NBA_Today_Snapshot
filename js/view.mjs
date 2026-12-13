@@ -16,7 +16,7 @@ export function gameJump(game,stale=false){
  const matchup=`<span class="jump-matchup"><span>${esc(game.away.code)}</span><span class="jump-at">at</span><span>${esc(game.home.code)}</span></span>`;
  const scores=`<span class="jump-scores"><strong>${score(game.away)}</strong><span class="jump-at">–</span><strong>${score(game.home)}</strong></span>`;
  const statusRow=`<span class="jump-status">${esc(status)}</span>`;
- return `<a data-game-link href="#game-${esc(game.id)}" class="game-jump ${live?'jump-live':''}" aria-label="${esc(label)}">${live?'<i class="live-dot" aria-hidden="true"></i>':''}<span class="jump-content">${statusRow}${matchup}${scores}</span></a>`;
+ return `<a data-game-link href="#game-${esc(game.id)}" class="game-jump ${live?'jump-live':''}" aria-label="${esc(label)}">${live?'<i class="live-dot" aria-hidden="true"></i>':''}<span class="jump-content">${statusRow}${scores}${matchup}</span></a>`;
 }
 export function playerTable(team,gameId=''){
  const key=`${gameId}-${team.id}`,roster=team.roster||[];
