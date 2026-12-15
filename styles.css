@@ -60,8 +60,8 @@ input[type=date] { background:transparent; color:var(--text); border:0; font-siz
 .team-score { display:flex; flex-direction:column; gap:5px; min-width:0; }
 .team-score.home { text-align:right; align-items:flex-end; }
 .team-logo { flex:none; object-fit:contain; }
-.team-brand { display:flex; align-items:center; gap:clamp(4px,1.5cqw,12px); min-width:0; max-width:100%; }
-.home .team-brand { flex-direction:row-reverse; }
+.team-brand { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; max-width:100%; }
+.home .team-brand { align-items:flex-end; }
 .team-brand .team-logo { width:clamp(24px,8cqw,60px); height:auto; aspect-ratio:1; }
 .team-label { display:grid; gap:2px; min-width:0; }
 .team-code { font-size:23px; font-weight:800; letter-spacing:-.3px; }
