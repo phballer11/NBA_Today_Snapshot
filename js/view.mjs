@@ -5,6 +5,13 @@ export const shortDate=(date,zone=deviceZone())=>new Intl.DateTimeFormat(undefin
 export const zoneLabel=(date=new Date(),zone=deviceZone())=>new Intl.DateTimeFormat(undefined,{timeZone:zone,timeZoneName:'short'}).formatToParts(new Date(date)).find(p=>p.type==='timeZoneName')?.value||zone;
 const stat=value=>value===null||value===undefined?'—':esc(value);
 const shooting=(made,attempted)=>made==null||attempted==null?'—':`${stat(made)}/${stat(attempted)}`;
+export function teamLogo(team){
+ const id=String(team.id);
+ // The bundled logos use ESPN's franchise IDs, including in older snapshots.
+ if(!/^(?:[1-9]|[12][0-9]|30)$/.test(id))return '';
+ const src=new URL(`../icons/teams/${id}.webp`,import.meta.url);
+ return `<img class="team-logo" src="${esc(src.href)}" width="60" height="60" alt="">`;
+}
 export function gameJump(game,stale=false){
  const started=game.state!=='pre',live=game.state==='in';
  const score=team=>started?stat(team.score):'—';
@@ -13,7 +20,8 @@ export function gameJump(game,stale=false){
  if(scheduled)status=game.start?time(game.start):'Time TBD';
  if(live&&stale)status='Last seen · '+status;
  const label=`Jump to ${game.away.name} ${started?game.away.score??'score unavailable':''} at ${game.home.name} ${started?game.home.score??'score unavailable':''}, ${status}`;
- const matchup=`<span class="jump-matchup"><span>${esc(game.away.code)}</span><span class="jump-at">at</span><span>${esc(game.home.code)}</span></span>`;
+ const jumpTeam=team=>`<span class="jump-team">${teamLogo(team)}${esc(team.code)}</span>`;
+ const matchup=`<span class="jump-matchup">${jumpTeam(game.away)}<span class="jump-at">at</span>${jumpTeam(game.home)}</span>`;
  const scores=`<span class="jump-scores"><strong>${score(game.away)}</strong><span class="jump-at">–</span><strong>${score(game.home)}</strong></span>`;
  const statusRow=`<span class="jump-status">${esc(status)}</span>`;
  return `<a data-game-link href="#game-${esc(game.id)}" class="game-jump ${live?'jump-live':''}" aria-label="${esc(label)}">${live?'<i class="live-dot" aria-hidden="true"></i>':''}<span class="jump-content">${statusRow}${scores}${matchup}</span></a>`;

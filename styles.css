@@ -56,9 +56,14 @@ input[type=date] { background:transparent; color:var(--text); border:0; font-siz
 .live-dot { display:inline-block; flex-shrink:0; height:6px; width:6px; background:var(--live); border-radius:100%; box-shadow:0 0 0 3px #fc977b16; }
 .status.final { color:var(--lime); }
 .tip { font-size:13px; font-weight:550; font-variant-numeric:tabular-nums; }
-.scoreboard { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:12px; align-items:start; padding:18px 16px; }
+.scoreboard { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:12px; align-items:center; padding:18px 16px; }
 .team-score { display:flex; flex-direction:column; gap:5px; min-width:0; }
 .team-score.home { text-align:right; align-items:flex-end; }
+.team-logo { flex:none; object-fit:contain; }
+.team-brand { display:flex; align-items:center; gap:clamp(4px,1.5cqw,12px); min-width:0; max-width:100%; }
+.home .team-brand { flex-direction:row-reverse; }
+.team-brand .team-logo { width:clamp(24px,8cqw,60px); height:auto; aspect-ratio:1; }
+.team-label { display:grid; gap:2px; min-width:0; }
 .team-code { font-size:23px; font-weight:800; letter-spacing:-.3px; }
 .team-name { font-size:11px; color:#c6d0dc; line-height:1.4; }
 .team-record { font-size:10px; color:var(--muted); line-height:1.5; }
@@ -187,7 +192,11 @@ input[type=date] { background:transparent; color:var(--text); border:0; font-siz
 
 .jump-content { display:flex; flex-direction:column; gap:3px; padding:5px 0; text-align:left; }
 .jump-matchup,.jump-scores { display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; gap:6px; white-space:nowrap; }
-.jump-matchup>span:last-child,.jump-scores>strong:last-child { text-align:right; }
+.jump-matchup { align-items:center; }
+.jump-team { display:flex; align-items:center; gap:4px; }
+.jump-team:last-child { flex-direction:row-reverse; }
+.jump-team .team-logo { width:clamp(14px,3cqw,18px); height:auto; aspect-ratio:1; }
+.jump-scores>strong:last-child { text-align:right; }
 .jump-scores strong { color:var(--text); font-variant-numeric:tabular-nums; }
 .jump-status { color:var(--muted); font-size:10px; font-weight:450; line-height:1.25; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .jump-live .jump-status { color:var(--live); }
