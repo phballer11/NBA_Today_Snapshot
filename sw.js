@@ -1,4 +1,4 @@
-const VERSION='nba-today-snapshot-shell-v30';
+const VERSION='nba-today-snapshot-shell-v31';
 const ROOT=new URL('./',self.location.href);
 const TEAM_LOGOS=Array.from({length:30},(_,i)=>`./icons/teams/${i+1}.webp`);
 const SHELL=['./','./index.html','./styles.css','./js/app.mjs','./js/data.mjs','./js/view.mjs','./js/highlights.mjs','./js/video-window.mjs','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png',...TEAM_LOGOS].map(p=>new URL(p,ROOT).href);

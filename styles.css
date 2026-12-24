@@ -18,6 +18,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 a { color:var(--cyan); }
 .shell { container:page / inline-size; max-width:1200px; margin:auto; padding:calc(24px + env(safe-area-inset-top,0px)) max(var(--page-gutter),var(--safe-area-right)) calc(24px + env(safe-area-inset-bottom,0px)) max(var(--page-gutter),var(--safe-area-left)); }
 .brand { display:flex; align-items:center; gap:11px; font-size:10px; font-weight:750; letter-spacing:1.6px; color:#b6c1ce; }
+.brand a { color:var(--cyan); text-decoration:none; font-size:12px; letter-spacing:normal; padding:10px 2px; }
 .brand-mark { display:grid; place-content:center; position:relative; background:var(--lime); color:#17220d; width:30px; height:30px; border-radius:8px; font-size:20px; letter-spacing:-2px; font-weight:900; }
 .brand-mark span { color:#17220d; font-size:13px; position:absolute; right:4px; top:1px; }
 .timezone { margin-left:auto; font-size:9px; color:var(--muted); letter-spacing:.5px; text-align:right; overflow-wrap:anywhere; max-width:40%; }

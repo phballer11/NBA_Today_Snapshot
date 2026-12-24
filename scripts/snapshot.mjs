@@ -1,6 +1,7 @@
 // Plain Node 22, no dependencies, API key, proxy, or running backend.
 import {mkdir,writeFile,rename,readdir,unlink} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {fetchStandings} from '../js/standings-data.mjs';
 import {loadSlate,nbaDate,shiftDate} from '../js/data.mjs';
 const dir=new URL('../data/',import.meta.url);await mkdir(dir,{recursive:true});
 const supplied=process.argv.slice(2);
@@ -18,3 +19,12 @@ for(const date of dates){
 const files=(await readdir(dir)).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
 for(const f of files.slice(7))await unlink(new URL(f,dir));
 if(!success)process.exitCode=1;
+
+try {
+  const standings = await fetchStandings();
+  const temp = new URL('standings.json.tmp', dir);
+  await writeFile(temp, JSON.stringify(standings));
+  await rename(temp, new URL('standings.json', dir));
+} catch (error) {
+  console.warn(`Standings: ${error.message}; retaining any previous snapshot`);
+}
