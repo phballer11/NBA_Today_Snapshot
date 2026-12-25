@@ -21,8 +21,8 @@ function table(title, teams, conference) {
     const behind = (leader.wins - team.wins + team.losses - leader.losses) / 2;
     const zone = conference && rank <= 10 ? (rank <= 6 ? 'playoff' : 'playin') : '';
     const pct = percentage(team).toFixed(3).replace(/^0/, '');
-    return `<tr>
-      <td class="${zone}">${esc(rank)}</td>
+    return `<tr class="${zone}">
+      <td>${esc(rank)}</td>
       <th scope="row"><span class="team">${teamLogo(team)}
         <span class="full">${esc(team.name)}</span>
         <span class="short" title="${esc(team.name)}">${esc(team.code)}</span>
